@@ -78,6 +78,7 @@ module.exports = {
         megawide: "0.4em",
       },
       fontFamily: {
+        display: ["var(--font-display)", "sans-serif"],
         sans: ["var(--font-inter)", "sans-serif"],
         mono: ["var(--font-mono)", "monospace"],
       },

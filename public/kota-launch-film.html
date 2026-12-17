@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kota Dev — Keynote Launch Film (1920x1080)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #030304;
+      color: #f4f4f5;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Space Grotesk", "Segoe UI", sans-serif;
+      overflow: hidden;
+    }
+    .frame {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6vw;
+      transition: background 0.6s ease;
+    }
+    .menubar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 44px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: rgba(255,255,255,0.78);
+      letter-spacing: 0.04em;
+    }
+    .notch {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 40px;
+      background: #000;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 999px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      color: #38bdf8;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+      transition: width 0.55s cubic-bezier(0.22,1,0.36,1), height 0.55s cubic-bezier(0.22,1,0.36,1);
+      white-space: nowrap;
+    }
+    .caption {
+      max-width: 1120px;
+      text-align: center;
+      font-size: clamp(2rem, 5.2vw, 4.75rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+      transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22,1,0.36,1);
+    }
+    .sub {
+      margin-top: 22px;
+      font-size: clamp(0.95rem, 1.5vw, 1.3rem);
+      color: rgba(228, 228, 231, 0.72);
+      text-align: center;
+      max-width: 720px;
+      line-height: 1.5;
+    }
+    .accent { color: #38bdf8; }
+    .hud {
+      position: absolute;
+      bottom: 22px;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: rgba(255,255,255,0.42);
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div class="frame" id="stage">
+    <div class="menubar">
+      <span>KOTA STUDIO // KEYNOTE LAUNCH</span>
+      <span id="clock">00.0s / 12.0s</span>
+    </div>
+    <div class="notch" id="notch">HELLO WORLD</div>
+    <h1 class="caption" id="headline">Full-stack AI engineering, distilled in code.</h1>
+    <p class="sub" id="sub">Self-contained 12-second interactive keynote timeline. Call window.seek(seconds) for frame-accurate MP4 export.</p>
+    <div class="hud">Press Space to Pause · Pure Code Motion</div>
+  </div>
+
+  <script>
+    const SCENES = [
+      { start: 0, end: 3, bg: "radial-gradient(circle at 50% 25%, rgba(56,189,248,0.22), #030304 65%)", notch: "HELLO // KOTA STUDIO", w: "280px", title: "Full-stack systems. Built to scale.", hi: "scale.", sub: "TypeScript · Python · Next.js · AI Agent Architectures" },
+      { start: 3, end: 6, bg: "radial-gradient(circle at 25% 30%, rgba(52,211,153,0.22), #030304 65%)", notch: "88+ ARCHITECTURE PATTERNS", w: "340px", title: "OWASP security & DDIA baked from line one.", hi: "line one.", sub: "Audited workflows across FinTech, EdTech & Autonomous Tooling" },
+      { start: 6, end: 9, bg: "radial-gradient(circle at 75% 30%, rgba(56,189,248,0.26), #030304 65%)", notch: "BLENDER 4.5 -> WEBGL 3D", w: "320px", title: "Real-time procedural 3D hardware at 60fps.", hi: "60fps.", sub: "Headless bpy asset synthesis compiled cleanly into browser canvases" },
+      { start: 9, end: 12, bg: "radial-gradient(circle at 50% 50%, rgba(255,255,255,0.12), #020203 70%)", notch: "KOTA-DEV.VERCEL.APP", w: "270px", title: "Ship faster with Kota Studio.", hi: "Kota Studio.", sub: "Lagos, Nigeria · Worldwide Remote · Open for Engineering Contracts" }
+    ];
+
+    const stage = document.getElementById("stage");
+    const notch = document.getElementById("notch");
+    const headline = document.getElementById("headline");
+    const sub = document.getElementById("sub");
+    const clock = document.getElementById("clock");
+
+    function renderAt(t) {
+      const clamped = ((t % 12) + 12) % 12;
+      const sc = SCENES.find(s => clamped >= s.start && clamped < s.end) || SCENES[0];
+      stage.style.background = sc.bg;
+      notch.style.width = sc.w;
+      notch.textContent = sc.notch;
+      headline.innerHTML = sc.title.replace(sc.hi, `<span class="accent">${sc.hi}</span>`);
+      sub.textContent = sc.sub;
+      clock.textContent = `${clamped.toFixed(1)}s / 12.0s`;
+    }
+
+    window.seek = function(seconds) {
+      paused = true;
+      renderAt(Number(seconds) || 0);
+    };
+
+    let paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let startMs = performance.now();
+    function loop(now) {
+      if (!paused) renderAt((now - startMs) / 1000);
+      requestAnimationFrame(loop);
+    }
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "Space") { e.preventDefault(); paused = !paused; if (!paused) startMs = performance.now(); }
+    });
+    renderAt(0);
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>

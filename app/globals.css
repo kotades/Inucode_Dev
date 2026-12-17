@@ -83,8 +83,9 @@ img, video, svg {
   --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.5), 0 10px 10px -5px rgba(0,0,0,0.2);
   --shadow-2xl: 0 25px 50px -12px rgba(0,0,0,0.7);
 
-  --font-inter: 'Inter', sans-serif;
-  --font-mono: monospace;
+  --font-inter: var(--font-inter), 'Plus Jakarta Sans', sans-serif;
+  --font-display: var(--font-display), 'Space Grotesk', sans-serif;
+  --font-mono: var(--font-mono), monospace;
   --radius-slab: 0px;
 }
 
@@ -120,5 +121,14 @@ img, video, svg {
   }
   ::-webkit-scrollbar-thumb:hover {
     background: var(--surface-container-highest);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
